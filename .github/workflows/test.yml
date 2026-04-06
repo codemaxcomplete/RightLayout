@@ -1,0 +1,34 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Test (${{ matrix.layout }})
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        layout: [en, ru, he]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Xcode 16
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.0'
+
+      - name: Resolve Dependencies
+        run: swift package resolve
+
+      - name: Build Tests
+        run: swift build --build-tests
+
+      - name: Run Tests for ${{ matrix.layout }}
+        run: swift test
+        env:
+          RIGHTLAYOUT_TEST_LAYOUT: ${{ matrix.layout }}
