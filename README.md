@@ -2,6 +2,8 @@
 
 # RightLayout
 
+[![Build Status](https://github.com/chernistry/RightLayout/actions/workflows/ci.yml/badge.svg)](https://github.com/chernistry/RightLayout/actions/workflows/ci.yml)
+
 **Type freely.**
 
 RightLayout fixes your keyboard layout mistakes before you notice them.
@@ -26,7 +28,7 @@ RightLayout fixes your keyboard layout mistakes before you notice them.
 
 You type in the wrong keyboard layout and RightLayout corrects it instantly using on-device AI (CoreML).
 
-```
+
 ghbdtn  →  привет
 руддщ   →  hello  
 akuo    →  שלום
